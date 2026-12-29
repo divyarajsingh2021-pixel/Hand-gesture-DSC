@@ -1,104 +1,47 @@
-# Hand Gesture Control & Vision Interface (DSC) ✋ ⚡
+# GestureForge (`Hand-gesture-DSC`)
 
-> **Real-Time Optical Hand Gesture Tracking & Touchless System Navigation in the Browser**
+Real-time browser hologram & air-drawing interface powered by **Three.js (r128)**, **MediaPipe Hands**, and HTML5 Canvas. Everything runs client-side in a single `index.html` file with zero backend or build step.
 
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![HTML5 WebRTC](https://img.shields.io/badge/HTML5-WebRTC%20Camera-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://webrtc.org/)
-[![Computer Vision](https://img.shields.io/badge/Vision-Hand%20Landmarks-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://developers.google.com/mediapipe)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+## Features
 
----
+- **Dual-hand tracking** (`maxHands: 2`) using MediaPipe Hands directly in the browser.
+- **Air Draw System** — color swatches, adjustable brush size (`2–28`), glow intensity (`0–100`), eraser, undo/redo, clear, and save artwork.
+- **Object Forge** — spawn up to `12` 3D shapes (Cube, Sphere, Torus, Cone, Pyramid, Torus Knot) on a Three.js overlay, with toggles for **Anti-Gravity**, **Hand Mask**, and **Energy Beams**.
+- **HUD & status bar** — live readouts for detected hands, active gesture, mode, FPS, object count, state, and charge power, plus collapsible side panels.
+- **Client-side privacy** — webcam frames stay in the browser and are never uploaded.
 
-## 🌟 Overview
+## Gestures
 
-**Hand Gesture DSC** is a lightweight, high-performance touchless interaction engine that transforms any standard webcam into a real-time gesture controller. 
+| Gesture | Action |
+| --- | --- |
+| **Point** (index raised) | Draw glowing strokes in the air |
+| **Palm** (all fingers spread) | Pause drawing / neutral cursor |
+| **Fist** | Grab, move, and spin a nearby 3D object by twisting your wrist |
+| **Pinch** | Erase nearby strokes, or release quickly after grabbing to throw |
+| **Dual Pinch** | Pinch with both hands and pull apart / together to stretch the active object |
+| **Power Pose** | Hold both closed/cupped hands together to charge an energy orb, pull apart to release |
 
-By tracking **21 three-dimensional skeletal hand landmarks** directly inside the browser, the system translates physical finger orientations, palm vectors, and dynamic motions into smooth computer actions (cursor navigation, clicking, media playback, and UI manipulation) without requiring specialized hardware or wearable sensors.
+## Running Locally
 
----
+Camera access (`getUserMedia`) works on `http://localhost` or HTTPS:
 
-## ✨ Key Features
-
-* 🖐️ **21-Point Skeletal Tracking:** High-precision real-time detection of knuckles, fingertips, palm center, and wrist coordinates.
-* ⚡ **Ultra-Low Latency (60 FPS):** Hardware-accelerated canvas rendering optimized for real-time responsiveness on low-power devices.
-* 🎯 **Dynamic Gesture Vocabulary:**
-  * ☝️ **Point & Hover:** Air-cursor navigation and spatial pointing.
-  * 🤏 **Pinch / Grab:** Drag-and-drop objects and precise item selection.
-  * ✊ **Fist:** Lock cursor, mute, or hold state.
-  * ✋ **Open Palm:** Pause/Play media or reset viewport.
-  * 👍 **Thumbs Up / Down:** Confirmation toggles and volume control.
-  * ✌️ **Peace / Victory:** Mode switching and shortcut triggers.
-  * ↔️ **Air Swipes:** Presentation slide navigation and tab flipping.
-* 🔒 **100% Client-Side Privacy:** Video feeds are processed entirely in local browser memory via WebRTC; zero video frames are recorded or transmitted to remote servers.
-
----
-
-## 🏗️ Architecture & How It Works┌─────────────────────────────────────────────────────────────┐ │ Webcam Stream (WebRTC) │ └──────────────────────────────┬──────────────────────────────┘ │ (60 FPS Video Frames) ▼ ┌─────────────────────────────────────────────────────────────┐ │ Hand Landmark Extraction Engine │ │ (21 3D Spatial Skeletal Coordinates) │ └──────────────────────────────┬──────────────────────────────┘ │ (X, Y, Z Coordinate Arrays) ▼ ┌─────────────────────────────────────────────────────────────┐ │ Geometric Vector & Angle Classifier │ │ - Euclidean distance between thumb & index │ │ - Finger joint flexion & extension angles │ │ - Velocity vector calculation (Air Swipes) │ └──────────────────────────────┬──────────────────────────────┘ │ ▼ ┌─────────────────────────────────────────────────────────────┐ │ Event Dispatcher & Actions │ │ • Touchless Cursor • Click / Drag • UI Triggers │ └─────────────────────────────────────────────────────────────┘
----
-
-## 🛠️ Technology Stack
-
-| Component | Technology |
-| :--- | :--- |
-| **Core Language** | Vanilla JavaScript (ES6+), Modular Architecture |
-| **Rendering** | HTML5 Canvas 2D API / WebGL |
-| **Camera Feed** | WebRTC `navigator.mediaDevices.getUserMedia` |
-| **Tracking Pipeline** | Optical Landmark Recognition & Geometric Angle Vectors |
-| **Styling & UI** | CSS3 Glassmorphism UI, Responsive Viewports |
-
----
-
-## 🚀 Quickstart & Setup
-
-No complex setup, build steps, or backend servers required!
-
-### Option 1: Run Locally
 ```bash
-# 1. Clone the repository
 git clone https://github.com/divyarajsingh2021-pixel/Hand-gesture-DSC.git
 cd Hand-gesture-DSC
+python -m http.server 8000
+```
 
-# 2. Open in browser (or use Live Server)
-# Simply double-click index.html or run:
-npx serve .Hand-gesture-DSC/
-├── index.html              # Main viewport & camera canvas container
-├── style.css               # Futuristic HUD styling & dark theme UI
-├── script.js               # Landmark parsing, gesture math & event handlers
-├── assets/                 # Demo icons and visual feedback overlays
-└── README.md               # Project documentation
-🎮 Supported Gestures & Action Mapping
-Gesture	Landmark Condition	Triggered Action
-Index Point	Index extended, all other fingers closed	Move Air Cursor
-Pinch	Distance (Thumb Tip, Index Tip) 
-<
-30
-px
-<30px	Mouse Click / Pick Object
-Fist	All 4 fingertips curled to palm	Hold / Drag / Mute
-Open Palm	All 5 fingers extended	Pause / Reset Canvas
-Swipe Right	Fast horizontal displacement 
-+
-Δ
-𝑋
-+ΔX	Next Slide / Tab
-Swipe Left	Fast horizontal displacement 
-−
-Δ
-𝑋
-−ΔX	Previous Slide / Tab
-🔮 Future Roadmap
- Multi-hand simultaneous tracking (2-player interactive canvas).
- 3D virtual object rotation using pinch-to-zoom depth vectors (
-𝑍
-Z-axis).
- Custom gesture recording & user-defined macro training.
- Direct integration with presentation tools (reveal.js / PPT web remotes).
-👤 Author
+Open `http://localhost:8000` in Chrome/Edge and click **Activate Camera**.
 
-Divyaraj Singh Chundawat
+## Structure
 
-GitHub: @divyarajsingh2021-pixel
-Email: divyarajsingh2021@gmail.com
-📜 License
+```text
+Hand-gesture-DSC/
+├── index.html   # Self-contained app (UI, styles, Canvas + Three.js + MediaPipe logic)
+└── README.md
+```
 
-This project is licensed under the MIT License — feel free to use, modify, an
+## Notes
+
+- Loads Three.js (`r128`), MediaPipe Hands, and Google Fonts from CDNs, so an internet connection is needed on first load.
+- Add a `LICENSE` file if you want to specify licensing terms explicitly.
