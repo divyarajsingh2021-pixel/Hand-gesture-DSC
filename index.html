@@ -143,6 +143,7 @@
   .swatches{ display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
   .swatch{
     width:26px; height:26px; border-radius:50%; cursor:pointer; border:2px solid rgba(255,255,255,0.15);
+    padding:0;
     transition:transform 0.12s ease, border-color 0.12s ease;
   }
   .swatch:hover{ transform:scale(1.12); }
@@ -208,6 +209,9 @@
   }
   #toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
+  button:focus-visible, input:focus-visible{ outline:2px solid var(--cyan); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce){ #scanlines{ animation:none; } }
+
   @media (max-width: 760px){
     #drawPanel{ width:190px; padding:12px; left:10px; bottom:10px; }
     #objPanel{ width:150px; padding:12px; right:10px; bottom:10px; }
@@ -260,37 +264,37 @@
     <input type="range" id="glowIntensity" min="0" max="100" value="65">
   </div>
   <div class="btn-row" style="margin-bottom:8px;">
-    <div class="ghost-btn" id="btnEraser">Eraser</div>
-    <div class="ghost-btn" id="btnClear">Clear</div>
+    <button type="button" class="ghost-btn" id="btnEraser" aria-pressed="false">Eraser</button>
+    <button type="button" class="ghost-btn" id="btnClear">Clear</button>
   </div>
   <div class="btn-row" style="margin-bottom:8px;">
-    <div class="ghost-btn" id="btnUndo">Undo</div>
-    <div class="ghost-btn" id="btnRedo">Redo</div>
+    <button type="button" class="ghost-btn" id="btnUndo">Undo</button>
+    <button type="button" class="ghost-btn" id="btnRedo">Redo</button>
   </div>
-  <div class="ghost-btn wide primary" id="btnSave">💾 Save Artwork</div>
+  <button type="button" class="ghost-btn wide primary" id="btnSave" style="width:100%;">💾 Save Artwork</button>
 </div>
 
 <!-- Object panel -->
 <div class="panel" id="objPanel">
   <div class="panel-title">Object Forge</div>
   <div class="obj-grid">
-    <div class="obj-btn" data-shape="cube" title="Cube"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/><path d="M12 11v10"/></svg></div>
-    <div class="obj-btn" data-shape="sphere" title="Sphere"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.4"/></svg></div>
-    <div class="obj-btn" data-shape="torus" title="Torus"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="5"/><ellipse cx="12" cy="12" rx="4" ry="2.2"/></svg></div>
-    <div class="obj-btn" data-shape="cone" title="Cone"><svg viewBox="0 0 24 24"><path d="M12 3l7 16H5L12 3z"/><ellipse cx="12" cy="19" rx="7" ry="2"/></svg></div>
-    <div class="obj-btn" data-shape="tetra" title="Pyramid"><svg viewBox="0 0 24 24"><path d="M12 3L3 19h18L12 3z"/><path d="M12 3l1 16"/></svg></div>
-    <div class="obj-btn" data-shape="knot" title="Torus Knot"><svg viewBox="0 0 24 24"><path d="M6 12c0-4 4-7 7-4s2 8-2 8-6-3-5-7 5-6 8-3"/></svg></div>
+    <button type="button" class="obj-btn" data-shape="cube" title="Cube" aria-label="Spawn Cube"><svg viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4-8-4z"/><path d="M4 7v10l8 4 8-4V7"/><path d="M12 11v10"/></svg></button>
+    <button type="button" class="obj-btn" data-shape="sphere" title="Sphere" aria-label="Spawn Sphere"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.4"/></svg></button>
+    <button type="button" class="obj-btn" data-shape="torus" title="Torus" aria-label="Spawn Torus"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="5"/><ellipse cx="12" cy="12" rx="4" ry="2.2"/></svg></button>
+    <button type="button" class="obj-btn" data-shape="cone" title="Cone" aria-label="Spawn Cone"><svg viewBox="0 0 24 24"><path d="M12 3l7 16H5L12 3z"/><ellipse cx="12" cy="19" rx="7" ry="2"/></svg></button>
+    <button type="button" class="obj-btn" data-shape="tetra" title="Pyramid" aria-label="Spawn Pyramid"><svg viewBox="0 0 24 24"><path d="M12 3L3 19h18L12 3z"/><path d="M12 3l1 16"/></svg></button>
+    <button type="button" class="obj-btn" data-shape="knot" title="Torus Knot" aria-label="Spawn Torus Knot"><svg viewBox="0 0 24 24"><path d="M6 12c0-4 4-7 7-4s2 8-2 8-6-3-5-7 5-6 8-3"/></svg></button>
   </div>
   <div class="btn-row" style="margin-bottom:8px;">
-    <div class="ghost-btn danger" id="btnDeleteAll">Delete All</div>
-    <div class="ghost-btn" id="btnResetView">Reset View</div>
+    <button type="button" class="ghost-btn danger" id="btnDeleteAll">Delete All</button>
+    <button type="button" class="ghost-btn" id="btnResetView">Reset View</button>
   </div>
   <div class="btn-row" style="margin-bottom:10px;">
-    <div class="ghost-btn" id="btnAntiGravity">Anti-Gravity</div>
-    <div class="ghost-btn on" id="btnHandMask">Hand Mask</div>
+    <button type="button" class="ghost-btn" id="btnAntiGravity" aria-pressed="false">Anti-Gravity</button>
+    <button type="button" class="ghost-btn on" id="btnHandMask" aria-pressed="true">Hand Mask</button>
   </div>
   <div class="btn-row" style="margin-bottom:10px;">
-    <div class="ghost-btn on wide" id="btnEnergyBeams">Energy Beams</div>
+    <button type="button" class="ghost-btn on wide" id="btnEnergyBeams" aria-pressed="true">Energy Beams</button>
   </div>
   <div class="readout" id="objReadout">
     OBJECTS <b>0</b> / 12<br>
@@ -299,7 +303,7 @@
   </div>
 </div>
 
-<div id="panel-collapse-toggle">Hide Panels</div>
+<button type="button" id="panel-collapse-toggle" aria-expanded="true">Hide Panels</button>
 
 <!-- Boot / onboarding -->
 <div id="boot">
@@ -543,7 +547,13 @@ function spawnObject(type){
 }
 
 function deleteAllObjects(){
-  sceneObjects.forEach(o=> scene.remove(o.group));
+  sceneObjects.forEach(o=>{
+    o.group.traverse(child=>{
+      if (child.geometry) child.geometry.dispose();
+      if (child.material) child.material.dispose();
+    });
+    scene.remove(o.group);
+  });
   sceneObjects = [];
   activeObject = null;
   interaction.grabbedObject = null;
@@ -641,13 +651,14 @@ function eraseNear(x, y, radius){
   let changed = false;
   const next = [];
   drawState.strokes.forEach(s=>{
-    let segStart = 0;
+    let strokeHit = false;
     const pts = s.points;
     let cur = [];
     for (let i=0;i<pts.length;i++){
       const p = pts[i];
       const hit = Math.hypot(p.x-x, p.y-y) < radius;
       if (hit){
+        strokeHit = true;
         changed = true;
         if (cur.length>1) next.push({points:cur, color:s.color, size:s.size, glow:s.glow});
         cur = [];
@@ -655,10 +666,14 @@ function eraseNear(x, y, radius){
         cur.push(p);
       }
     }
-    if (cur.length>1) next.push({points:cur, color:s.color, size:s.size, glow:s.glow});
-    else if (cur.length<=1 && !changed) next.push(s);
+    if (!strokeHit){
+      next.push(s);
+    } else if (cur.length>1){
+      next.push({points:cur, color:s.color, size:s.size, glow:s.glow});
+    }
   });
   if (changed){
+    drawState.activeStrokes = {};
     drawState.strokes = next;
     rebuildStrokeLayer();
   }
@@ -729,16 +744,19 @@ function renderStrokes(){
 
 function undo(){
   if (!drawState.strokes.length) return;
+  drawState.activeStrokes = {};
   const s = drawState.strokes.pop();
   drawState.redoStack.push(s);
   rebuildStrokeLayer();
 }
 function redo(){
   if (!drawState.redoStack.length) return;
+  drawState.activeStrokes = {};
   drawState.strokes.push(drawState.redoStack.pop());
   rebuildStrokeLayer();
 }
 function clearCanvas(){
+  drawState.activeStrokes = {};
   drawState.strokes = [];
   drawState.redoStack = [];
   strokeLayerCtx.clearRect(0,0,strokeLayer.width, strokeLayer.height);
@@ -899,8 +917,9 @@ async function startCamera(){
   startBtn.disabled = true;
   startBtn.textContent = 'Requesting Camera…';
   bootError.style.display = 'none';
+  let stream = null;
   try{
-    const stream = await navigator.mediaDevices.getUserMedia({
+    stream = await navigator.mediaDevices.getUserMedia({
       video: { width:{ideal:CFG.videoWidth}, height:{ideal:CFG.videoHeight}, facingMode:'user' },
       audio:false
     });
@@ -913,6 +932,10 @@ async function startCamera(){
     mainLoop();
     bootEl.style.display = 'none';
   } catch(err){
+    if (stream){
+      stream.getTracks().forEach(tr=>tr.stop());
+      videoEl.srcObject = null;
+    }
     startBtn.disabled = false;
     startBtn.textContent = 'Activate Camera';
     bootError.style.display = 'block';
@@ -1120,10 +1143,15 @@ function updateInteraction(dt){
     const isGrabber = interaction.grabbingHandKey === h.handKey;
 
     if (h.gesture === 'POINT' && !isDualPinch && !interaction.grabbedObject){
-      const isNewStroke = !drawState.activeStrokes[h.handKey];
-      if (isNewStroke) resetDrawSmooth(h.handKey, h.indexTip.x, h.indexTip.y);
-      const sp = getSmoothedDrawPoint(h.handKey, h.indexTip.x, h.indexTip.y);
-      extendStroke(h.handKey, sp.x, sp.y);
+      if (drawState.eraserOn){
+        endStrokeIfNeeded(h.handKey, true);
+        if (eraseNear(h.indexTip.x, h.indexTip.y, CFG.eraseRadius)) stateReadout.textContent = 'ERASING';
+      } else {
+        const isNewStroke = !drawState.activeStrokes[h.handKey];
+        if (isNewStroke) resetDrawSmooth(h.handKey, h.indexTip.x, h.indexTip.y);
+        const sp = getSmoothedDrawPoint(h.handKey, h.indexTip.x, h.indexTip.y);
+        extendStroke(h.handKey, sp.x, sp.y);
+      }
     } else {
       endStrokeIfNeeded(h.handKey, true);
     }
@@ -1461,8 +1489,10 @@ function mainLoop(){
 function buildSwatches(){
   const wrap = document.getElementById('swatches');
   COLORS.forEach((c,i)=>{
-    const el = document.createElement('div');
+    const el = document.createElement('button');
+    el.type = 'button';
     el.className = 'swatch' + (i===0 ? ' selected':'');
+    el.setAttribute('aria-label', 'Brush color ' + c.name);
     el.style.background = c.hex;
     el.style.color = c.hex;
     el.addEventListener('click', ()=>{
@@ -1486,7 +1516,8 @@ document.getElementById('glowIntensity').addEventListener('input', (e)=>{
 document.getElementById('btnEraser').addEventListener('click', (e)=>{
   drawState.eraserOn = !drawState.eraserOn;
   e.target.classList.toggle('on', drawState.eraserOn);
-  toast(drawState.eraserOn ? 'ERASER ARMED (also via pinch)' : 'ERASER OFF');
+  e.target.setAttribute('aria-pressed', String(drawState.eraserOn));
+  toast(drawState.eraserOn ? 'ERASER ARMED (point or pinch)' : 'ERASER OFF');
 });
 document.getElementById('btnClear').addEventListener('click', clearCanvas);
 document.getElementById('btnUndo').addEventListener('click', undo);
@@ -1498,8 +1529,10 @@ document.querySelectorAll('.obj-btn').forEach(btn=>{
 });
 document.getElementById('btnDeleteAll').addEventListener('click', deleteAllObjects);
 document.getElementById('btnResetView').addEventListener('click', ()=>{
-  sceneObjects.forEach(o=>{
-    o.group.position.y = 1.8;
+  sceneObjects.forEach((o, i)=>{
+    const offset = (i - (sceneObjects.length - 1) / 2) * 1.4;
+    o.group.position.set(Math.max(-3.5, Math.min(3.5, offset)), 1.8, 0);
+    o.group.scale.setScalar(1);
     o.velocity.set(0,0,0);
   });
   toast('OBJECTS RESET');
@@ -1508,6 +1541,7 @@ document.getElementById('btnResetView').addEventListener('click', ()=>{
 document.getElementById('btnAntiGravity').addEventListener('click', (e)=>{
   antiGravityMode = !antiGravityMode;
   e.target.classList.toggle('on', antiGravityMode);
+  e.target.setAttribute('aria-pressed', String(antiGravityMode));
   if (particleSystem) particleSystem.visible = antiGravityMode;
   sceneObjects.forEach(o=> o.velocity.set(0,0,0));
   toast(antiGravityMode ? 'ANTI-GRAVITY ON' : 'ANTI-GRAVITY OFF');
@@ -1515,10 +1549,12 @@ document.getElementById('btnAntiGravity').addEventListener('click', (e)=>{
 document.getElementById('btnHandMask').addEventListener('click', (e)=>{
   handMaskOn = !handMaskOn;
   e.target.classList.toggle('on', handMaskOn);
+  e.target.setAttribute('aria-pressed', String(handMaskOn));
 });
 document.getElementById('btnEnergyBeams').addEventListener('click', (e)=>{
   energyBeamsOn = !energyBeamsOn;
   e.target.classList.toggle('on', energyBeamsOn);
+  e.target.setAttribute('aria-pressed', String(energyBeamsOn));
 });
 
 let panelsHidden = false;
@@ -1526,6 +1562,7 @@ document.getElementById('panel-collapse-toggle').addEventListener('click', (e)=>
   panelsHidden = !panelsHidden;
   document.getElementById('drawPanel').style.display = panelsHidden ? 'none' : 'block';
   document.getElementById('objPanel').style.display = panelsHidden ? 'none' : 'block';
+  e.target.setAttribute('aria-expanded', String(!panelsHidden));
   e.target.textContent = panelsHidden ? 'Show Panels' : 'Hide Panels';
 });
 
